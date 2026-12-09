@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235416-956F-NMLWMeasuredFidelitySeparation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite tuple of quantum states, define the two average pairwise fidelities by\n\n$$\n\\begin{aligned}\nF_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j),\\\\\nF_M(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\inf_{(\\Lambda_x)_x} \\sum_{1\\le i<j\\le r}\n     F\\bigl(\\Lambda(\\rho_i),\\Lambda(\\rho_j)\\bigr).\n\\end{aligned}\n$$\n\nThe infimum ranges over all finite POVMs, with any finite number of outcomes. Each candidate POVM is applied to every state in the tuple. Does there exist a tuple $(\\rho_1,\\ldots,\\rho_r)$ for which $F_M(\\rho_1,\\ldots,\\rho_r)>F_U(\\rho_1,\\ldots,\\rho_r)$?",
+          "title": "Can Measured Average Pairwise Fidelity Exceed Average Pairwise Uhlmann Fidelity?",
+          "value": "A measurement can attain the bivariate Uhlmann fidelity for any given pair. A strict gap shows that requiring a common measurement for the entire tuple can raise the best achievable average pairwise fidelity."
+        },
+        "zh": {
+          "statement": "对一组有限个量子态，定义两种平均成对保真度。\n\n$$\n\\begin{aligned}\nF_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j),\\\\\nF_M(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\inf_{(\\Lambda_x)_x} \\sum_{1\\le i<j\\le r}\n     F\\bigl(\\Lambda(\\rho_i),\\Lambda(\\rho_j)\\bigr).\n\\end{aligned}\n$$\n\n下确界遍历所有有限 POVM，测量结果的个数可以取任意有限值。每个候选 POVM 都用于测量态组中的每个态。是否存在一组态 $(\\rho_1,\\ldots,\\rho_r)$，使得 $F_M(\\rho_1,\\ldots,\\rho_r)>F_U(\\rho_1,\\ldots,\\rho_r)$？",
+          "title": "测量平均成对保真度能否严格大于平均成对乌尔曼保真度？",
+          "value": "对给定的一对量子态，可用测量达到两态的乌尔曼保真度。若严格不等式成立，要求整个态组使用同一测量就可能抬高可达到的最小平均成对保真度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theshani Nuradha",
+          "Hemant K. Mishra",
+          "Felix Leditzky",
+          "Mark M. Wilde"
+        ],
+        "locator": "arXiv:2404.16101v3. §5.5.1, Remark 5.45, final paragraph, p. 34 (PDF p. 34), beginning “Furthermore, it is interesting to determine whether there exists a tuple of states”.",
+        "path": "README.md",
+        "prior_credit": "Nuradha, Mishra, Leditzky, and Wilde prove the non-strict inequality in Proposition 5.44 and pose the strict separation question in Remark 5.45. The cited TrureTuring Lean theorem proves the affirmative existential proposition with a tuple of three qubit states.",
+        "revision": "6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
+        "sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29"
+      },
+      "state": "preparing",
+      "target_digest": "f06deae764127f889db9e2ae4dbe8c54335557f441bba2430bcbf8be6d0130d4"
+    }
+  }
 }
