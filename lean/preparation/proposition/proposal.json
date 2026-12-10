@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A state is a positive semidefinite operator of trace one on a common finite-dimensional complex Hilbert space. The tuple has length $r\\ge 2$.",
+      "id": "state-domain",
+      "lean_fragment": "noncomputable def NMLWMeasuredFidelity.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bivariate fidelity is $F(\\rho,\\sigma)=\\lVert\\sqrt{\\rho}\\sqrt{\\sigma}\\rVert_1$, where $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+      "id": "root-fidelity",
+      "lean_fragment": "traceNorm (CFC.sqrt ρ * CFC.sqrt σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j)",
+      "id": "uhlmann-average",
+      "lean_fragment": "2 / (r * (r - 1)) * ∑ i, ∑ j ∈ Finset.Ioi i,\n    uhlmann (CStarMatrix.ofMatrix.symm (ρ i).val) (CStarMatrix.ofMatrix.symm (ρ j).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite POVM has effects $\\Lambda_x\\succeq 0$ with $\\sum_x\\Lambda_x=I$.",
+      "id": "povm-domain",
+      "lean_fragment": "(∀ x, (M x).PosSemidef) ∧ ∑ x, M x = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its measurement channel sends $\\rho$ to the diagonal state $\\Lambda(\\rho)$ with entries $\\operatorname{Tr}(\\Lambda_x\\rho)$.",
+      "id": "measurement-output",
+      "lean_fragment": "Matrix.diagonal (fun x => Matrix.trace (Λ.2.val x * CStarMatrix.ofMatrix.symm (ρ i).val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nF_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j),\\\\\nF_M(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\inf_{(\\Lambda_x)_x} \\sum_{1\\le i<j\\le r}\n     F\\bigl(\\Lambda(\\rho_i),\\Lambda(\\rho_j)\\bigr).\n\\end{aligned}\n$$\n\nThe infimum ranges over all finite POVMs, with any finite number of outcomes. Each candidate POVM is applied to every state in the tuple.",
+      "id": "measured-average",
+      "lean_fragment": "noncomputable def NMLWMeasuredFidelity.FM {d r : ℕ} (ρ : Fin r → DensityState (Fin d)) : ℝ :=\n  2 / (r * (r - 1)) * ⨅ Λ : (Σ m : ℕ, {M : Fin m → Matrix (Fin d) (Fin d) ℂ // IsPOVM M}),\n    ∑ i, ∑ j ∈ Finset.Ioi i,\n      uhlmann\n        (Matrix.diagonal (fun x => Matrix.trace (Λ.2.val x * CStarMatrix.ofMatrix.symm (ρ i).val)))\n        (Matrix.diagonal (fun x => Matrix.trace (Λ.2.val x * CStarMatrix.ofMatrix.symm (ρ j).val)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a tuple $(\\rho_1,\\ldots,\\rho_r)$ for which $F_M(\\rho_1,\\ldots,\\rho_r)>F_U(\\rho_1,\\ldots,\\rho_r)$?",
+      "id": "strict-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (d r : ℕ) (ρ : Fin r → DensityState (Fin d)), FU ρ < FM ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existential separation for finite tuples of trace-one positive matrices using a single real infimum over all finite POVMs of any outcome count.",
+      "credit": "Nuradha, Mishra, Leditzky and Wilde prove the non-strict comparison in Proposition 5.44 and ask the strict existential question in Remark 5.45. The fixed TrureTuring result supplies the affirmative Lean proof.",
+      "motivation": "A single pair admits a measurement attaining its Uhlmann fidelity. Requiring one common measurement for a tuple raises the question of a strict gap between the measured and direct averages.",
+      "statement": "For a finite tuple of quantum states, define the two average pairwise fidelities by\n\n$$\n\\begin{aligned}\nF_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j),\\\\\nF_M(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\inf_{(\\Lambda_x)_x} \\sum_{1\\le i<j\\le r}\n     F\\bigl(\\Lambda(\\rho_i),\\Lambda(\\rho_j)\\bigr).\n\\end{aligned}\n$$\n\nThe infimum ranges over all finite POVMs, with any finite number of outcomes. Each candidate POVM is applied to every state in the tuple. Does there exist a tuple $(\\rho_1,\\ldots,\\rho_r)$ for which $F_M(\\rho_1,\\ldots,\\rho_r)>F_U(\\rho_1,\\ldots,\\rho_r)$?",
+      "title": "Can Measured Average Pairwise Fidelity Exceed Average Pairwise Uhlmann Fidelity?"
+    },
+    "zh": {
+      "contribution": "冻结目标在同一个有限维复空间上量化迹一半正定矩阵组，对任意有限结果数的共同测量取一次实数下确界，并断言严格分离。",
+      "credit": "Nuradha、Mishra、Leditzky 和 Wilde 在命题 5.44 证明非严格比较，并在注记 5.45 提出严格分离的存在性问题。固定的 TrureTuring 声明给出肯定的 Lean 证明。",
+      "motivation": "对给定的一对量子态，测量可达到两态的乌尔曼保真度。若每个态都使用同一个 POVM，就产生了测量平均保真度能否严格增大的问题。",
+      "statement": "对一组有限个量子态，定义两种平均成对保真度。\n\n$$\n\\begin{aligned}\nF_U(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\sum_{1\\le i<j\\le r} F(\\rho_i,\\rho_j),\\\\\nF_M(\\rho_1,\\ldots,\\rho_r)\n  &= \\frac{2}{r(r-1)} \\inf_{(\\Lambda_x)_x} \\sum_{1\\le i<j\\le r}\n     F\\bigl(\\Lambda(\\rho_i),\\Lambda(\\rho_j)\\bigr).\n\\end{aligned}\n$$\n\n下确界遍历所有有限 POVM，测量结果的个数可以取任意有限值。每个候选 POVM 都用于测量态组中的每个态。是否存在一组态 $(\\rho_1,\\ldots,\\rho_r)$，使得 $F_M(\\rho_1,\\ldots,\\rho_r)>F_U(\\rho_1,\\ldots,\\rho_r)$？",
+      "title": "测量平均成对保真度能否严格大于平均成对乌尔曼保真度？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235416-956F-NMLWMeasuredFidelitySeparation",
+  "review_scope": {
+    "boundary_cases": "The lengths zero and one yield zero on both sides in the total Lean definitions and cannot witness a gap. Trace one excludes an empty system for any nonempty tuple. The two-state case gives equality by Proposition 3.1.",
+    "correspondence": {
+      "conclusion": "The strict inequality in the existential conclusion is FU less than FM, with a single finite-system dimension and a single tuple as witnesses.",
+      "correspondence": "DensityState and IsPOVM encode the state and effect conditions. Finset.Ioi enumerates the pairs and the FM dependent sum includes every outcome count and admissible effect family.",
+      "definitions": "Section 2 supplies density matrices and finite POVMs with Born diagonal outputs. Proposition 3.1 supplies root fidelity, equation (5.13) supplies FU and Definition 5.40 supplies FM.",
+      "hypotheses": "Every entry is a density operator on one common finite-dimensional complex system. The average uses at least two entries, and each admissible POVM is applied to the entire tuple.",
+      "reviewer": "site-review-_YoOrgpA8ODF_yoAx_soyhRNSIfpnvoO932QZH7aiPQ",
+      "scope": "The target covers the final paragraph of Remark 5.45. Proposition 5.44 supplies the background comparison, while the preceding numerical example uses multivariate SDP fidelity.",
+      "source_statement": "Remark 5.45 on page 34 asks whether a finite tuple of states can have measured average pairwise fidelity strictly greater than average pairwise Uhlmann fidelity."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix positivity, trace, functional calculus and real infimum. The candidate proof imports the pinned TrureTuring result at the recorded full commit.",
+    "domains": "The dimension and tuple length range over natural numbers in Lean. Finite dimensions and finite outcome alphabets are modeled by Fin d and Fin m respectively.",
+    "nonvacuity": "The one-outcome identity POVM makes the measurement domain nonempty for a positive dimension, and the cited upstream theorem supplies a tuple of three qubit states.",
+    "preparer": "site-publication-6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
+    "reviewer": "site-review-_YoOrgpA8ODF_yoAx_soyhRNSIfpnvoO932QZH7aiPQ",
+    "source_sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29",
+    "target_digest": "f06deae764127f889db9e2ae4dbe8c54335557f441bba2430bcbf8be6d0130d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theshani Nuradha",
+      "Hemant K. Mishra",
+      "Felix Leditzky",
+      "Mark M. Wilde"
+    ],
+    "locator": "arXiv:2404.16101v3. §5.5.1, Remark 5.45, final paragraph, p. 34 (PDF p. 34), beginning “Furthermore, it is interesting to determine whether there exists a tuple of states”.",
+    "path": "README.md",
+    "prior_credit": "Nuradha, Mishra, Leditzky, and Wilde prove the non-strict inequality in Proposition 5.44 and pose the strict separation question in Remark 5.45. The cited TrureTuring Lean theorem proves the affirmative existential proposition with a tuple of three qubit states.",
+    "revision": "6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
+    "sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29"
+  },
+  "source_digest": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29",
+  "sources": {
+    "README.md": {
+      "sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nopen scoped CStarAlgebra in\n/-- Positive, trace-one complex matrices. -/\nnoncomputable def NMLWMeasuredFidelity.DensityState (n : Type*) [Fintype n] [DecidableEq n] :=\n  {ρ : CStarMatrix n n ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- A finite family of positive effects summing to the identity. -/\ndef NMLWMeasuredFidelity.IsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ x, (M x).PosSemidef) ∧ ∑ x, M x = 1\n\nopen Classical Matrix in\n/-- The trace norm, expressed as the trace of the positive square root of A†A. -/\nnoncomputable def NMLWMeasuredFidelity.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\nopen NMLWMeasuredFidelity\n\n/-- Root Uhlmann fidelity, as in Proposition 3.1. -/\nnoncomputable def NMLWMeasuredFidelity.uhlmann {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ σ : Matrix n n ℂ) : ℝ :=\n  traceNorm (CFC.sqrt ρ * CFC.sqrt σ)\n\n/-- Equation (5.13), summed over unordered pairs. -/\nnoncomputable def NMLWMeasuredFidelity.FU {d r : ℕ} (ρ : Fin r → DensityState (Fin d)) : ℝ :=\n  2 / (r * (r - 1)) * ∑ i, ∑ j ∈ Finset.Ioi i,\n    uhlmann (CStarMatrix.ofMatrix.symm (ρ i).val) (CStarMatrix.ofMatrix.symm (ρ j).val)\n\n/-- Definition 5.40, with a single infimum over all sizes and their POVMs. -/\nnoncomputable def NMLWMeasuredFidelity.FM {d r : ℕ} (ρ : Fin r → DensityState (Fin d)) : ℝ :=\n  2 / (r * (r - 1)) * ⨅ Λ : (Σ m : ℕ, {M : Fin m → Matrix (Fin d) (Fin d) ℂ // IsPOVM M}),\n    ∑ i, ∑ j ∈ Finset.Ioi i,\n      uhlmann\n        (Matrix.diagonal (fun x => Matrix.trace (Λ.2.val x * CStarMatrix.ofMatrix.symm (ρ i).val)))\n        (Matrix.diagonal (fun x => Matrix.trace (Λ.2.val x * CStarMatrix.ofMatrix.symm (ρ j).val)))\n\n/-- The affirmative proposition in Remark 5.45. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (d r : ℕ) (ρ : Fin r → DensityState (Fin d)), FU ρ < FM ρ\n",
+    "state": "preparing",
+    "target_digest": "f06deae764127f889db9e2ae4dbe8c54335557f441bba2430bcbf8be6d0130d4"
+  },
+  "target_id": "proposition"
+}
