@@ -24,6 +24,30 @@
           "value": "对给定的一对量子态，可用测量达到两态的乌尔曼保真度。若严格不等式成立，要求整个态组使用同一测量就可能抬高可达到的最小平均成对保真度。"
         }
       },
+      "review": {
+        "boundary_cases": "The lengths zero and one yield zero on both sides in the total Lean definitions and cannot witness a gap. Trace one excludes an empty system for any nonempty tuple. The two-state case gives equality by Proposition 3.1.",
+        "correspondence": {
+          "conclusion": "The strict inequality in the existential conclusion is FU less than FM, with a single finite-system dimension and a single tuple as witnesses.",
+          "correspondence": "DensityState and IsPOVM encode the state and effect conditions. Finset.Ioi enumerates the pairs and the FM dependent sum includes every outcome count and admissible effect family.",
+          "definitions": "Section 2 supplies density matrices and finite POVMs with Born diagonal outputs. Proposition 3.1 supplies root fidelity, equation (5.13) supplies FU and Definition 5.40 supplies FM.",
+          "hypotheses": "Every entry is a density operator on one common finite-dimensional complex system. The average uses at least two entries, and each admissible POVM is applied to the entire tuple.",
+          "reviewer": "site-review-_YoOrgpA8ODF_yoAx_soyhRNSIfpnvoO932QZH7aiPQ",
+          "scope": "The target covers the final paragraph of Remark 5.45. Proposition 5.44 supplies the background comparison, while the preceding numerical example uses multivariate SDP fidelity.",
+          "source_statement": "Remark 5.45 on page 34 asks whether a finite tuple of states can have measured average pairwise fidelity strictly greater than average pairwise Uhlmann fidelity."
+        },
+        "dependencies": "The frozen target uses Mathlib matrix positivity, trace, functional calculus and real infimum. The candidate proof imports the pinned TrureTuring result at the recorded full commit.",
+        "domains": "The dimension and tuple length range over natural numbers in Lean. Finite dimensions and finite outcome alphabets are modeled by Fin d and Fin m respectively.",
+        "evidence": {
+          "audit_sha256": "7c65b99b6917835218a34e8b1b3b9d39e3346e13525ec7a3f5a5d9d751cfab76",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1354adad4b86012f13fa5b7d507fa40e9717fb3ca2a759d4b905c52a05db6584"
+        },
+        "nonvacuity": "The one-outcome identity POVM makes the measurement domain nonempty for a positive dimension, and the cited upstream theorem supplies a tuple of three qubit states.",
+        "preparer": "site-publication-6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
+        "reviewer": "site-review-_YoOrgpA8ODF_yoAx_soyhRNSIfpnvoO932QZH7aiPQ",
+        "source_sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29",
+        "target_digest": "f06deae764127f889db9e2ae4dbe8c54335557f441bba2430bcbf8be6d0130d4"
+      },
       "source": {
         "authors": [
           "Theshani Nuradha",
@@ -37,7 +61,7 @@
         "revision": "6e8fe61e5543bddf4b5f7b1e6e4058c17041ceec",
         "sha256": "0da021f572fb16a7ee850892284ac46b2e24d5fc37306325e2f4ad763460ed29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f06deae764127f889db9e2ae4dbe8c54335557f441bba2430bcbf8be6d0130d4"
     }
   }
